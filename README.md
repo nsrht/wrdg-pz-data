@@ -29,3 +29,6 @@ python tools/build_catalog.py   # ikon eşleşmesini B42 verisiyle yeniden kurar
 Resmi olmayan, ticari olmayan bir hayran projesidir; The Indie Stone ile bağlantılı değildir.
 Eşya adları, ikonlar ve oyun verileri **© The Indie Stone Ltd.** mülkiyetindedir ve yalnızca oyuncular için başvuru amacıyla gösterilir.
 Kaldırılması istenirse lütfen bir issue açın. Oyunu destekleyin: [Steam](https://store.steampowered.com/app/108600/Project_Zomboid/).
+
+## Benzersiz kodlar (v1.1)
+CD ve VHS kasetleri oyunda tek bir eşya koduyla (`Base.Disc_Retail`, `Base.VHS_Retail`, `Base.VHS_Home`) tutulur. Katalogda her şarkı/film ayrı kayıttır: ilk kayıt asıl kodu korur, diğerleri `Base.Disc_Retail__sarki-adi` biçiminde benzersiz kod alır (asıl kod `game_id` alanında). Adlar da `A Boy from Kentucky (CD)` biçiminde ayrıştırılır. Aynı adı paylaşan diğer eşyalar (ör. *Berries*) wiki sayfa adını kullanır. Kaynak: `tools/disambiguate.py`.

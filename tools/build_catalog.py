@@ -87,3 +87,13 @@ json.dump(items, open('/tmp/pz_items_stage1.json', 'w'), ensure_ascii=False)
 with_icon = sum(1 for i in items if i['icon'])
 with_tr = sum(1 for i in items if i['name_tr'])
 print(f'items={len(items)} b41_icon={with_icon} tr_name={with_tr} b41_total={len(b41)} icons_copied={len(used_icons)}')
+
+# Çakışan kod/adları ayrıştır (CD/VHS vb.) — bkz. tools/disambiguate.py
+try:
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    from disambiguate import disambiguate as _dis
+    _dis(items)
+    json.dump(items, open('/tmp/pz_items_stage1.json', 'w'), ensure_ascii=False)
+except ImportError:
+    pass

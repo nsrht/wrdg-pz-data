@@ -6,7 +6,7 @@
   "generated_at": "2026-12-30T11:39:02Z",
   "items": 4165,
   "items_with_icon": 1856,
-  "items_with_tr_name": 1843,
+  "items_with_tr_name": 1672,
   "icon_files": 1161,
   "top_categories": [
     [
@@ -171,5 +171,7 @@
     ]
   ],
   "cdn_items": "https://cdn.jsdelivr.net/gh/nsrht/wrdg-pz-data@main/items.json",
-  "cdn_icons": "https://cdn.jsdelivr.net/gh/nsrht/wrdg-pz-data@main/icons/"
+  "cdn_icons": "https://cdn.jsdelivr.net/gh/nsrht/wrdg-pz-data@main/icons/",
+  "unique_ids": true,
+  "notes": "CD/VHS ve aynı adlı eşyalar tools/disambiguate.py ile ayrıştırıldı (satır sırası korunur)."
 }
