@@ -108,7 +108,10 @@ def parse_pack(pack_path):
             # Consume terminator (may already be partly in `extra`)
             term_buf = bytearray(extra)
             while len(term_buf) < 4:
-                term_buf.extend(stream.read(4 - len(term_buf)))
+                chunk = stream.read(4 - len(term_buf))
+                if not chunk:
+                    raise ValueError("EOF before pack terminator")
+                term_buf.extend(chunk)
             term = struct.unpack("<I", bytes(term_buf[:4]))[0]
             leftover = bytes(term_buf[4:])
             if term != PACK_TERMINATOR:
@@ -161,12 +164,16 @@ def main():
     total = 0
     pack_files = sorted(pack_dir.glob("*.pack"))
     print(f"Found {len(pack_files)} pack files")
+    if not pack_files:
+        raise SystemExit(f"No pack files found in {pack_dir}")
+    failed = 0
     for pack in pack_files:
         try:
             n = extract_pack_to_dir(pack, out_dir, index)
             print(f"  {pack.name}: extracted {n}")
             total += n
         except Exception as e:
+            failed += 1
             print(f"  {pack.name}: FAILED -- {e!s}".encode("ascii", "replace").decode("ascii"))
 
     index_path = out_dir.parent / "icon_index.json"
@@ -174,6 +181,8 @@ def main():
         json.dump(index, f, indent=2, ensure_ascii=False)
     print(f"\nTotal extracted: {total}")
     print(f"Index: {index_path} ({len(index)} entries)")
+    if failed or not total:
+        raise SystemExit(f"Extraction incomplete: {failed} pack(s) failed")
 
 
 if __name__ == "__main__":

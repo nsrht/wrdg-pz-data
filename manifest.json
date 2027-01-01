@@ -1,177 +1,178 @@
 {
-  "name": "WRDG PZ Data",
-  "game": "Project Zomboid",
-  "build_items": "42 (PZwiki page dictionary)",
-  "build_icons": "41 (texturepack extraction)",
-  "generated_at": "2026-12-30T11:39:02Z",
-  "items": 4165,
-  "items_with_icon": 1856,
-  "items_with_tr_name": 1672,
-  "icon_files": 1161,
-  "top_categories": [
-    [
-      "Materials",
-      308
-    ],
-    [
-      "Skill books",
-      146
-    ],
-    [
-      "Retail VHS",
-      135
-    ],
-    [
-      "Home VHS",
-      128
-    ],
-    [
-      "Books",
-      120
-    ],
-    [
-      "Junk",
-      117
-    ],
-    [
-      "Memento",
-      116
-    ],
-    [
-      "Protective gear",
-      106
-    ],
-    [
-      "Seeds",
-      104
-    ],
-    [
-      "Vehicle parts",
-      100
-    ],
-    [
-      "Perishable food",
-      99
-    ],
-    [
-      "Non-perishable food",
-      98
-    ],
-    [
-      "Items",
-      92
-    ],
-    [
-      "Recipe magazines",
-      87
-    ],
-    [
-      "Jewelry",
-      78
-    ],
-    [
-      "Long blunt weapons",
-      76
-    ],
-    [
-      "Hats",
-      72
-    ],
-    [
-      "CDs",
-      70
-    ],
-    [
-      "Tools",
-      70
-    ],
-    [
-      "Short blunt weapons",
-      68
-    ],
-    [
-      "Accessories",
-      67
-    ],
-    [
-      "Tailoring materials",
-      60
-    ],
-    [
-      "Sweets",
-      56
-    ],
-    [
-      "Animal parts",
-      56
-    ],
-    [
-      "Farming materials",
-      53
-    ],
-    [
-      "Shirts",
-      53
-    ],
-    [
-      "Container items",
-      52
-    ],
-    [
-      "Food",
-      51
-    ],
-    [
-      "Clothing",
-      48
-    ],
-    [
-      "Jackets",
-      42
-    ],
-    [
-      "Pants",
-      41
-    ],
-    [
-      "Short blade weapons",
-      41
-    ],
-    [
-      "Wearable containers",
-      41
-    ],
-    [
-      "Axes",
-      35
-    ],
-    [
-      "Ammo",
-      34
-    ],
-    [
-      "Cooking tools",
-      33
-    ],
-    [
-      "Explosives",
-      33
-    ],
-    [
-      "Full body",
-      33
-    ],
-    [
-      "Spears",
-      32
-    ],
-    [
-      "Drinks",
-      31
-    ]
+ "name":"WRDG PZ Data",
+ "game":"Project Zomboid",
+ "build_items":"42 (local script definitions + existing wiki catalog)",
+ "build_icons":"42 (local texturepacks) + existing icon fallbacks",
+ "generated_at":"2027-01-01T22:05:30Z",
+ "items":4165,
+ "items_with_icon":3996,
+ "items_with_tr_name":4098,
+ "icon_files":2751,
+ "top_categories":[
+  [
+   "Materials",
+   293
   ],
-  "cdn_items": "https://cdn.jsdelivr.net/gh/nsrht/wrdg-pz-data@main/items.json",
-  "cdn_icons": "https://cdn.jsdelivr.net/gh/nsrht/wrdg-pz-data@main/icons/",
-  "unique_ids": true,
-  "notes": "CD/VHS ve aynı adlı eşyalar tools/disambiguate.py ile ayrıştırıldı (satır sırası korunur)."
+  [
+   "Skill books",
+   146
+  ],
+  [
+   "Retail VHS",
+   135
+  ],
+  [
+   "Home VHS",
+   128
+  ],
+  [
+   "Books",
+   120
+  ],
+  [
+   "Junk",
+   117
+  ],
+  [
+   "Memento",
+   116
+  ],
+  [
+   "Protective gear",
+   106
+  ],
+  [
+   "Seeds",
+   104
+  ],
+  [
+   "Vehicle parts",
+   99
+  ],
+  [
+   "Items",
+   91
+  ],
+  [
+   "Recipe magazines",
+   87
+  ],
+  [
+   "Jewelry",
+   76
+  ],
+  [
+   "Hats",
+   72
+  ],
+  [
+   "CDs",
+   69
+  ],
+  [
+   "Accessories",
+   67
+  ],
+  [
+   "Long blunt weapons",
+   66
+  ],
+  [
+   "Tools",
+   61
+  ],
+  [
+   "Short blunt weapons",
+   60
+  ],
+  [
+   "Tailoring materials",
+   60
+  ],
+  [
+   "Animal parts",
+   56
+  ],
+  [
+   "Farming materials",
+   53
+  ],
+  [
+   "Shirts",
+   53
+  ],
+  [
+   "Container items",
+   52
+  ],
+  [
+   "Food",
+   51
+  ],
+  [
+   "Clothing",
+   48
+  ],
+  [
+   "Jackets",
+   42
+  ],
+  [
+   "Pants",
+   41
+  ],
+  [
+   "Short blade weapons",
+   41
+  ],
+  [
+   "Wearable containers",
+   36
+  ],
+  [
+   "Sweets, Non-perishable food",
+   35
+  ],
+  [
+   "Axes",
+   35
+  ],
+  [
+   "Ammo",
+   34
+  ],
+  [
+   "Explosives",
+   33
+  ],
+  [
+   "Full body",
+   33
+  ],
+  [
+   "Magazines",
+   30
+  ],
+  [
+   "Medical items",
+   30
+  ],
+  [
+   "Miscellaneous food, Perishable food",
+   30
+  ],
+  [
+   "Drinks",
+   29
+  ],
+  [
+   "Fruit, Perishable food",
+   29
+  ]
+ ],
+ "cdn_items":"https://cdn.jsdelivr.net/gh/nsrht/wrdg-pz-data@main/items.json",
+ "cdn_icons":"https://cdn.jsdelivr.net/gh/nsrht/wrdg-pz-data@main/icons/",
+ "unique_ids":true,
+ "notes":"Existing IDs, names, aliases, wiki links and media disambiguation retained. B42 stats preserve source field names and units; unmatched records retained.",
+ "schema_version":2
 }

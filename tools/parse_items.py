@@ -28,36 +28,74 @@ ITEM_RE = re.compile(r"\bitem\s+([A-Za-z0-9_]+)\s*\{", re.MULTILINE)
 MODULE_RE = re.compile(r"\bmodule\s+([A-Za-z0-9_]+)\s*\{", re.MULTILINE)
 
 
+# Comments are removed before scanning; quoted strings are left untouched.
+COMMENT_RE = re.compile(r'("(?:\\.|[^"\\])*")|/\*.*?\*/|//[^\n]*', re.DOTALL)
+
+
+def strip_comments(text):
+    return COMMENT_RE.sub(lambda m: m.group(1) if m.group(1) is not None else
+                          " " + "\n" * m.group(0).count("\n"), text)
+
+
 def find_matching_brace(text, open_idx):
     """Given index of '{', return index of matching '}'."""
     depth = 0
-    i = open_idx
-    while i < len(text):
+    quoted = escaped = False
+    for i in range(open_idx, len(text)):
         c = text[i]
-        if c == "{":
+        if quoted:
+            if escaped:
+                escaped = False
+            elif c == "\\":
+                escaped = True
+            elif c == '"':
+                quoted = False
+            continue
+        if c == '"':
+            quoted = True
+        elif c == "{":
             depth += 1
         elif c == "}":
             depth -= 1
             if depth == 0:
                 return i
-        i += 1
     return -1
 
 
 def parse_kv_block(block):
     """Parse 'Key = Value,' lines into a dict. Multiple same-key lines become a list."""
     out = {}
-    for line in block.split("\n"):
-        line = line.split("/*")[0].split("//")[0].strip()
-        if not line or line.startswith("/"):
+    depth = 0
+    quoted = escaped = False
+    start = 0
+    segments = []
+    # Only top-level values belong to the item itself; nested blocks can contain
+    # identically named fields (for example fluid/container values).
+    for i, ch in enumerate(block):
+        if quoted:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                quoted = False
             continue
-        line = line.rstrip(",").strip()
-        if "=" not in line:
+        if ch == '"':
+            quoted = True
+        elif ch in "{[(":
+            depth += 1
+        elif ch in "}])":
+            depth -= 1
+        elif ch in ",\n" and depth == 0:
+            segments.append(block[start:i])
+            start = i + 1
+    segments.append(block[start:])
+    for line in segments:
+        line = line.strip()
+        if "{" in line or "=" not in line:
             continue
-        k, v = line.split("=", 1)
-        k = k.strip()
-        v = v.strip()
-        if not k:
+        k, v = (part.strip() for part in line.split("=", 1))
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", k):
             continue
         if k in out:
             if isinstance(out[k], list):
@@ -70,7 +108,8 @@ def parse_kv_block(block):
 
 
 def parse_file(path):
-    text = path.read_text(encoding="utf-8", errors="replace")
+    text = path.read_text(encoding="utf-8-sig", errors="replace")
+    text = strip_comments(text)
     items = []
 
     # Find all module blocks
@@ -113,6 +152,9 @@ def main():
 
     txt_files = sorted(scripts_dir.rglob("*.txt"))
     print(f"Scanning {len(txt_files)} script files in {scripts_dir}")
+    if not txt_files:
+        raise SystemExit(f"No script files found in {scripts_dir}")
+    failed = 0
 
     all_items = []
     for p in txt_files:
@@ -120,9 +162,12 @@ def main():
             items = parse_file(p)
             all_items.extend(items)
         except Exception as e:
+            failed += 1
             print(f"  {p.name}: FAILED -- {e}")
 
     print(f"Total items parsed: {len(all_items)}")
+    if failed or not all_items:
+        raise SystemExit(f"Item extraction incomplete: {failed} script(s) failed")
 
     # Quick stats (some keys appear twice in scripts -> list value, take first)
     def first(v):
@@ -134,7 +179,7 @@ def main():
     for it in all_items:
         c = first(it.get("DisplayCategory", "?"))
         cats[c] = cats.get(c, 0) + 1
-        t = first(it.get("Type", "?"))
+        t = first(it.get("ItemType", it.get("Type", "?")))
         types[t] = types.get(t, 0) + 1
         if it.get("Icon"):
             with_icon += 1
